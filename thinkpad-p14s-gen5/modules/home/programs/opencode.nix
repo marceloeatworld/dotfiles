@@ -123,12 +123,12 @@
     mcp = {
       chrome-devtools = {
         type = "local";
-        command = [ "pnpm" "dlx" "chrome-devtools-mcp@0.23.0" ];
+        command = [ "pnpm" "dlx" "chrome-devtools-mcp@latest" ];
         enabled = true;
       };
       playwright = {
         type = "local";
-        command = [ "pnpm" "dlx" "@playwright/mcp@0.0.70" ];
+        command = [ "pnpm" "dlx" "@playwright/mcp@latest" ];
         enabled = true;
       };
     };

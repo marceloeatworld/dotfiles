@@ -361,6 +361,8 @@ let
     opencode-local     OpenCode on the local model (starts the model itself)
     claude-mac         Claude Code on the Mac mini model
     claude-glm         Claude Code on Z.AI GLM-5.4 (Coding Plan, sops glm_api_key)
+    claude-deep        Claude Code on DeepSeek Flash (API balance, sops deepseek_api_key)
+    claude-api         Claude Code billed to the Anthropic API key (sops anthropic_api_key)
 
     ━━━━━━━━ SANDBOXED AGENTS ━━━━━━━━
     claude-jail        Claude Code in bubblewrap jail

@@ -15,8 +15,8 @@
 { lib, fetchurl, stdenv, ... }:
 
 let
-  version = "0.3.0";
-  sha256 = "sha256-ar8TAiB8Pf7KtvLJ0ivrFCeSws7W2F9pZZtDBaN97TE=";
+  version = "0.5.5";
+  sha256 = "sha256-ltYRMCI0c1OhAv6o+eWVa2hPYi2zaecKEHCV2nV4QIg=";
 in
 stdenv.mkDerivation {
   pname = "laravel-cli";

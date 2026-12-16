@@ -14,8 +14,8 @@
 
 let
   # AUTO-UPDATED BY update-llama-cpp SCRIPT
-  version = "12814";
-  hash = "sha256-FaiFNtm1eGwRGHSLCoILvun/zLUTrZ7OkKvSg8bJAAE=";
+  version = "13098";
+  hash = "sha256-BS5ZfFzvlkJnFB8xRXAy/GrbEFcIhxw2MJfH8+RPgrA=";
   # webui npm deps hash for this pinned version (decouples from nixpkgs)
   npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
 in

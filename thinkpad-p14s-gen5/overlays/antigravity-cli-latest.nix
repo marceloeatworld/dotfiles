@@ -17,9 +17,9 @@
 { lib, fetchurl, stdenv, ... }:
 
 let
-  version = "1.5.22";
-  buildId = "6202842676068352";
-  hash = "sha512-Ckkn/0NXrk3UU/11pWPVy0thagbsKQ/HEa+GpSAeuR95oYTO/w+iKQSs4WfmpSMW9Xpfc1iW2s77okpWooQXTg==";
+  version = "1.5.32";
+  buildId = "5925222952599552";
+  hash = "sha512-yFoX3zBfi3LnKLqxHzYuATpdq0TGZA+oI6nHAMhsE0FxaXe6Z7R9TyJuBeNK3UJ8218sMNON67ACfg8IZxJHRg==";
 in
 stdenv.mkDerivation {
   pname = "antigravity-cli";

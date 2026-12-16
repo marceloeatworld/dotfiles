@@ -49,6 +49,11 @@ in
     };
   };
 
+  # Resolve unqualified image names against Docker Hub, as Docker does. Without
+  # it Podman refuses any `FROM name:tag` that has no entry in the shortnames
+  # alias list (Harbor's gogost/gost sidecar, most benchmark Dockerfiles).
+  virtualisation.containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
+
   # Per-container CPU cap (CPUQuota on libpod-*.scope) lives in
   # modules/home/programs/development.nix; /etc/systemd/user is a symlink
   # managed by the systemd module, so it cannot be extended from here.

@@ -2,12 +2,19 @@
 { pkgs, lib, ... }:
 
 let
-  headroomPythonPackage = "headroom-ai[proxy,mcp,code]==0.25.0";
-  # mcp<2: headroom 0.25.0 declares mcp>=1.0.0 but uses the 1.x low-level
-  # Server API (Server.list_tools); mcp 2.x removed it and `headroom mcp serve`
-  # crashed at startup, so every Claude session reported the server as failed.
+  # Version bumped by update-headroom (overlay-updates.nix, run by update-overlays).
+  # 0.25.0 panicked in its Rust diff detector on an orphaned `+++ ` line and
+  # answered 500 to every request of that conversation (upstream #1547, fixed
+  # in 0.29.0). 0.46.0 needs mcp>=2.2, so the former 'mcp<2' cap is gone.
+  headroomPythonPackage = "headroom-ai[proxy,mcp,code]==0.46.0";
   headroomPython = "${pkgs.python313}/bin/python3";
-  headroomRequirements = "'mcp<2' '${headroomPythonPackage}'";
+  # litellm is a hard dependency of headroom-ai, but the proxy only uses it for
+  # dollar-cost estimates (token savings work without it; tested 2026-12-10 on
+  # 0.46.0). Excluded because of its supply-chain history (PyPI 1.82.7/1.82.8
+  # were compromised). The file path is part of headroomEnvId, so a change here
+  # rebuilds the environment.
+  headroomExcludes = pkgs.writeText "headroom-excludes.txt" "litellm\n";
+  headroomRequirements = "--excludes ${headroomExcludes} '${headroomPythonPackage}'";
   # One persistent environment per interpreter and requirement set, built on
   # first use. `uvx` resolved the unpinned dependencies again on each launch
   # and built a new 645 MB environment for every boto3 or openai release:
@@ -202,7 +209,7 @@ let
     ${headroomRuntimeEnv}
     ${headroomSession}
     port="''${HEADROOM_WRAP_PORT:-8787}"
-    wrap_args=(--no-proxy --port "$port" --no-context-tool --no-serena)
+    wrap_args=(--no-proxy --port "$port" --no-serena)
     if [ "$port" != 8787 ]; then
       wrap_args+=(--no-mcp)
       export HEADROOM_PROXY_URL="http://127.0.0.1:$port"
@@ -246,7 +253,7 @@ let
       headroom_session_end 8787
       exit 1
     fi
-    "$HEADROOM_ENV/bin/headroom" wrap codex --no-proxy --no-context-tool --no-serena -- "$@" 8>&-
+    "$HEADROOM_ENV/bin/headroom" wrap codex --no-proxy --no-serena -- "$@" 8>&-
     rc=$?
     if ${pkgs.util-linux}/bin/flock -xn 8; then
       ${pkgs.coreutils}/bin/rm -f "$codex_home/config.toml.headroom-backup"
@@ -346,6 +353,10 @@ in
 
     # Tools
     podman-compose
+    # Compose v2 provider for `podman compose` (over the Podman socket). Harbor
+    # (terminal-bench, swe-sweep) calls `podman compose ls`, which
+    # podman-compose does not implement.
+    docker-compose
     lazydocker # Container TUI (works with Podman via docker-compat socket)
     ansible
     # NOTE: google-cloud-sdk (gcloud) is installed via Firejail wrapper in security.nix

@@ -57,11 +57,11 @@ let
       "mcpServers": {
         "chrome-devtools": {
           "command": "pnpm",
-          "args": ["dlx", "chrome-devtools-mcp@0.23.0"]
+          "args": ["dlx", "chrome-devtools-mcp@latest"]
         },
         "playwright": {
           "command": "pnpm",
-          "args": ["dlx", "@playwright/mcp@0.0.70"]
+          "args": ["dlx", "@playwright/mcp@latest"]
         }
       }
     }

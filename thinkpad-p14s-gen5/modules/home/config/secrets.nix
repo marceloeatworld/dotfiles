@@ -81,7 +81,7 @@ let
     echo "Available env vars:"
     echo "  FAL_KEY, HF_TOKEN, GEMINI_API_KEY,"
     echo "  GLM_API_KEY, ZHIPU_API_KEY, ZAI_API_KEY, MINIMAX_API_KEY,"
-    echo "  OPENAI_API_KEY, OPENROUTER_API_KEY,"
+    echo "  OPENAI_API_KEY, OPENROUTER_API_KEY, DEEPSEEK_API_KEY,"
     echo "  GITHUB_PERSONAL_ACCESS_TOKEN, TFE_TOKEN"
   '';
 
@@ -106,6 +106,12 @@ in
       minimax_api_key = {};     # MiniMax
       openai_api_key = {};      # OpenAI compat
       openrouter_api_key = {};  # OpenRouter
+      deepseek_api_key = {};    # DeepSeek
+      # Anthropic API (monthly credits). Deliberately absent from
+      # load-ai-secrets: a global ANTHROPIC_API_KEY would move every plain
+      # `claude` session from the subscription to API billing. Only the
+      # claude-api alias (shell.nix) reads it.
+      anthropic_api_key = {};
       # Media / ML
       fal_key = {};             # fal.ai (image/video/audio generation)
       hf_token = {};            # HuggingFace (model downloads)
@@ -146,6 +152,7 @@ in
       __load_sops_secret MINIMAX_API_KEY "${config.sops.secrets.minimax_api_key.path}"
       __load_sops_secret OPENAI_API_KEY "${config.sops.secrets.openai_api_key.path}"
       __load_sops_secret OPENROUTER_API_KEY "${config.sops.secrets.openrouter_api_key.path}"
+      __load_sops_secret DEEPSEEK_API_KEY "${config.sops.secrets.deepseek_api_key.path}"
       __load_sops_secret FAL_KEY "${config.sops.secrets.fal_key.path}"
       __load_sops_secret HF_TOKEN "${config.sops.secrets.hf_token.path}"
       __load_sops_secret GITHUB_PERSONAL_ACCESS_TOKEN "${config.sops.secrets.github_personal_access_token.path}"
@@ -159,7 +166,7 @@ in
     }
 
     unload-ai-secrets() {
-      unset GEMINI_API_KEY GLM_API_KEY ZHIPU_API_KEY ZAI_API_KEY MINIMAX_API_KEY OPENAI_API_KEY OPENROUTER_API_KEY FAL_KEY HF_TOKEN GITHUB_PERSONAL_ACCESS_TOKEN TFE_TOKEN FORGEJO_TOKEN SHODAN_API_KEY RDP_PASSWORD VNC_PASSWORD MAC_HOST MAC_USER
+      unset GEMINI_API_KEY GLM_API_KEY ZHIPU_API_KEY ZAI_API_KEY MINIMAX_API_KEY OPENAI_API_KEY OPENROUTER_API_KEY DEEPSEEK_API_KEY FAL_KEY HF_TOKEN GITHUB_PERSONAL_ACCESS_TOKEN TFE_TOKEN FORGEJO_TOKEN SHODAN_API_KEY RDP_PASSWORD VNC_PASSWORD MAC_HOST MAC_USER
     }
 
     with-ai-secrets() {

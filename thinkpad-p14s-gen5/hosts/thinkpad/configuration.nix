@@ -92,11 +92,15 @@
   programs.nix-ld.enable = true;
 
   # /bin/bash symlink for third-party scripts and hooks with a hardcoded
-  # #!/bin/bash shebang.
-  system.activationScripts.binbash = ''
-    mkdir -p /bin
-    ln -sf ${pkgs.bash}/bin/bash /bin/bash
-  '';
+  # #!/bin/bash shebang. /bin is a symlink to usr/bin that the binsh snippet
+  # owns: a file put in a real /bin directory makes that snippet fail on
+  # "rmdir /.bin.tmp", so link into /usr/bin once binsh has run.
+  system.activationScripts.binbash = {
+    deps = [ "binsh" ];
+    text = ''
+      ln -sf ${pkgs.bash}/bin/bash /usr/bin/bash
+    '';
+  };
 
   # Documentation (keep man pages, skip expensive builds)
   documentation.enable = true;

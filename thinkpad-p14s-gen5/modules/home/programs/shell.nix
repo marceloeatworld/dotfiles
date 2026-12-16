@@ -184,6 +184,30 @@ in
       #   ANTHROPIC_TARGET_API_URL is only read by headroom-claude when it
       #   runs Claude Code directly (piped output, or the unit failed).
       claude-glm = "ANTHROPIC_TARGET_API_URL=https://api.z.ai/api/anthropic HEADROOM_WRAP_PORT=8788 ANTHROPIC_AUTH_TOKEN=\"$GLM_API_KEY\" API_TIMEOUT_MS=3000000 CLAUDE_CODE_MAX_CONTEXT_TOKENS=1000000 CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000 ANTHROPIC_DEFAULT_HAIKU_MODEL='glm-5.3-flash[1m]' ANTHROPIC_DEFAULT_SONNET_MODEL='glm-5.4[1m]' ANTHROPIC_DEFAULT_OPUS_MODEL='glm-5.4[1m]' ANTHROPIC_DEFAULT_FABLE_MODEL='glm-5.4[1m]' headroom-claude --model 'glm-5.4[1m]'";
+      # Claude Code harness on DeepSeek's Anthropic-compatible API
+      # (pay-as-you-go balance, sops deepseek_api_key); nothing goes to
+      # Anthropic. Variables are the ones from DeepSeek's Claude Code guide
+      # (api-docs.deepseek.com/quick_start/agent_integrations/claude_code):
+      # every alias runs deepseek-flash with a 1M window, compaction at 768K.
+      # - DEFAULT_FABLE_MODEL is not in the guide; pinned too so no alias call
+      #   falls through to DeepSeek's claude-* remapping (opus = V4 Pro price).
+      # - `command claude` skips the Headroom proxy: a proxy has one upstream,
+      #   and DeepSeek ignores cache_control anyway (its caching is automatic).
+      claude-deep = "ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic ANTHROPIC_AUTH_TOKEN=\"$(< ${config.sops.secrets.deepseek_api_key.path})\" ANTHROPIC_MODEL='deepseek-flash[1m]' ANTHROPIC_DEFAULT_OPUS_MODEL='deepseek-flash[1m]' ANTHROPIC_DEFAULT_SONNET_MODEL='deepseek-flash[1m]' ANTHROPIC_DEFAULT_FABLE_MODEL='deepseek-flash[1m]' ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash CLAUDE_CODE_EFFORT_LEVEL=max CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432 command claude --model 'deepseek-flash[1m]'";
+      # Claude Code billed to the Anthropic API key (sops anthropic_api_key,
+      # monthly credits) instead of the subscription. Same full harness and
+      # Headroom proxy as plain claude. The key is read from the secret file
+      # when the alias runs and only exists in that session's environment.
+      # modelPicker appends the older 4.x models the key can still call
+      # (GET /v1/models, 2026-12-07) after the built-in /model rows.
+      claude-api = "ANTHROPIC_API_KEY=\"$(< ${config.sops.secrets.anthropic_api_key.path})\" headroom-claude --settings ${lib.escapeShellArg (builtins.toJSON {
+        modelPicker.options = map (model: { inherit model; }) [
+          "claude-opus-4-8"
+          "claude-opus-4-7"
+          "claude-opus-4-6"
+          "claude-sonnet-4-6"
+        ];
+      })}";
       # jailed-agents wrappers (opt-in sandboxed agent sessions)
       "claude-jail" = "jailed-claude-code";
       "opencode-jail" = "jailed-opencode";

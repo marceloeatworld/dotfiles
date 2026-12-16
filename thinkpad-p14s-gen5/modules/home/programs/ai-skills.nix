@@ -48,6 +48,26 @@ let
     rev = "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777"; # 2026-11-29
     hash = "sha256-zSTPPKKHqIUP6wuTnUIVAudiBkyABNVHiwRk3flawY8=";
   };
+  # Papercraft (MIT): pop-up papercraft style for browser games, scenes and
+  # videos. Single skill; the 5 MB gallery ships with it because SKILL.md
+  # uses those stills as the quality bar and as style inputs.
+  papercraftSrc = pkgs.fetchFromGitHub {
+    owner = "xikhar";
+    repo = "papercraft";
+    rev = "30e9aaff8aa244e2237f3ea8921952dcd2e8cda8"; # 2026-11-28, v0.7.0
+    hash = "sha256-0yuhXaTVUTDrEyvykPcG4ps+FugWsBu+VB+4pkEqRGE=";
+  };
+
+  # A2UI (Apache 2.0): agent-generated UI protocol. The repo is ~350 MB, so
+  # only the public skills/a2ui/SKILL.md is pinned; the .agents/ and
+  # blueprints/ skills are for maintainers of the A2UI repo itself.
+  a2uiSkills = pkgs.runCommand "a2ui-skills" { } ''
+    mkdir -p "$out/a2ui"
+    cp ${pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/a2ui-project/a2ui/13e495cc3bb55545608bc6bc8e71b784db7fcdc8/skills/a2ui/SKILL.md"; # 2026-12-04
+      hash = "sha256-raDZmJ1e/RldghtX0k8EECG0huE+yF/rs5XEw1+z2l4=";
+    }} "$out/a2ui/SKILL.md"
+  '';
 
   # Prompt pack rather than an executable or upstream SKILL.md.
   bugBountySrc = pkgs.fetchFromGitHub {
@@ -1102,6 +1122,10 @@ in
     _git_sync "${cache}/nakama" "https://github.com/marceloeatworld/nakama-ai-skill"
     _copy_skill_repo "${cache}/nakama" "nakama"
 
+    # ── three.js (purpose-built skill repo) ──
+    _git_sync "${cache}/threejs" "https://github.com/marceloeatworld/threejs-ai-skill"
+    _copy_skill_repo "${cache}/threejs" "threejs"
+
     # ── img2threejs (image to procedural Three.js; scripts in forge/, docs in grimoire/) ──
     _git_sync "${cache}/img2threejs" "https://github.com/hoainho/img2threejs"
     _copy_skill_repo "${cache}/img2threejs" "img2threejs"
@@ -1130,6 +1154,13 @@ in
     # ── Grilling (pinned; grill-me is a user-invoked one-line wrapper that
     # calls grilling, which holds the interview logic, so both are required) ──
     _copy_named_skills "${pocockSkillsSrc}/skills/productivity" grill-me grilling
+
+    # ── A2UI (pinned single SKILL.md, see a2uiSkills above) ──
+    _copy_named_skills "${a2uiSkills}" a2ui
+
+    # ── Papercraft (pinned; its scripts need Python with numpy, Pillow and
+    # Playwright plus ffmpeg, none of which the skill installs) ──
+    _copy_named_skills "${papercraftSrc}/skills" papercraft
 
     # Pinned prompt pack, modding toolkit and REA.
     _copy_named_skills "${bugBountySkills}" bug-bounty-hunting

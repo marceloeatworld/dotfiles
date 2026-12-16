@@ -39,7 +39,7 @@ let
 
     # multi_agent off: each sub-agent forks the full thread history, and three
     # of them spent 45% of the weekly Codex quota on one request.
-    COMMON=(-m gpt-6-astra -c model_reasoning_effort=high -c 'sandbox_mode="read-only"' --disable multi_agent --skip-git-repo-check -o "$OUT")
+    COMMON=(-m gpt-6.3-astra -c model_reasoning_effort=high -c 'sandbox_mode="read-only"' --disable multi_agent --skip-git-repo-check -o "$OUT")
 
     # Serialize calls per repository: several Claude terminals share one thread.
     exec 9>"$STATE/$KEY.lock"

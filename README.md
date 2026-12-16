@@ -106,7 +106,7 @@ nh clean all --keep 3             # Clean old generations
 | Alias | Command | Description |
 |-------|---------|-------------|
 | `rebuild` | `cd "$(dotfiles-flake-dir)" && nh os switch .` | Rebuild system |
-| `update` | selective `nix flake update` (skips Hyprland stack + nixpkgs-llama) + `update-overlays` + `nh os switch .` | Full update |
+| `update` | selective `nix flake update` (skips Hyprland stack + nixpkgs-llama) + `update-overlays` + `nh os switch .` (`update boot` ends with `nh os boot .` instead) | Full update |
 | `update-apps` | `update-overlays`, then `nh os switch .` when something changed | Update overlays + agent skills |
 | `update-hyprland` | updates hyprland/hyprshutdown inputs + `nh os switch .` | Update the Hyprland stack (run deliberately, e.g. weekly) |
 | `clean` | `nh clean all --keep 3` | Clean old generations |
@@ -125,7 +125,7 @@ nh clean all --keep 3             # Clean old generations
 | `update-pnpm` | Check/update pnpm static binary from GitHub releases |
 | `update-skills` | Update all agent skill repos |
 | `update-llama` | Check/update llama.cpp from GitHub releases (separate, long build) |
-| `update-overlays` | Update quick overlays + agent skills (`update-llama` and Waybar are manual pins) |
+| `update-overlays` | Update quick overlays + Headroom + agent skills (`update-llama` is a manual pin) |
 
 ## Adding New Machines
 

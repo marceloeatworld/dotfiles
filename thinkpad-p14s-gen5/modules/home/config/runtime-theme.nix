@@ -925,7 +925,7 @@ let
       # The reload re-executes the Lua config and resets every runtime
       # hl.config override; re-apply the active perf mode from its state file.
       ${hyprScripts.perf-mode-auto}/bin/perf-mode-auto >/dev/null 2>&1 || true
-      # The pinned waybar (0.15.0-unstable-98b2a56) crashes with SIGTRAP on a
+      # Waybar 0.15.0-unstable-98b2a56 (former pin) crashed with SIGTRAP on a
       # large fraction of SIGUSR2 reloads ("unhandled exception ... in signal
       # handler" while re-reading config), at any process age (journal shows
       # dumps at 4 s and at 1d8h uptime, each right after a theme-sync USR2).

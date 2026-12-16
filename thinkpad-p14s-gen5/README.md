@@ -52,7 +52,6 @@ nix flake update
 │   ├── arkcli-latest.nix     # BytePlus Ark CLI from GitHub (Go)
 │   ├── laravel-cli-latest.nix # Laravel CLI from GitHub (Rust musl)
 │   ├── pnpm-latest.nix       # pnpm npm tarball wrapped on system Node 22 (v10.x pin)
-│   ├── waybar-latest.nix     # Waybar master pin for Hyprland Lua IPC fix
 │   └── yaru-theme.nix        # Yaru GTK/icon theme (dropped from nixpkgs 2026-07)
 ├── assets/icons/             # Local webapp icons
 ├── hosts/thinkpad/
@@ -321,7 +320,7 @@ key, then remove it with `hl.unbind` - never simulate the chord with wtype.
 | Alias | Command |
 |-------|---------|
 | `rebuild` | `cd "$(dotfiles-flake-dir)" && nh os switch .` |
-| `update` | selective `nix flake update` (skips the Hyprland stack + nixpkgs-llama), `update-overlays`, `nix flake check`, then `nh os switch .` |
+| `update` | selective `nix flake update` (skips the Hyprland stack + nixpkgs-llama), `update-overlays`, `nix flake check`, then `nh os switch .` (`update boot` ends with `nh os boot .` instead) |
 | `update-hyprland` | update hyprland/hyprshutdown inputs, then `nh os switch .` (run deliberately, e.g. weekly) |
 | `update-apps` | `update-overlays`, then `nh os switch .` when something changed |
 | `clean` | `nh clean all --keep 3` |
@@ -368,7 +367,7 @@ key, then remove it with `hl.unbind` - never simulate the chord with wtype.
 | `update-pnpm` | Check/update pnpm (npm tarball, v10.x only) |
 | `update-skills` | Update all agent skill repos |
 | `update-llama` | Check/update llama.cpp from GitHub releases (separate, long build) |
-| `update-overlays` | Update quick overlays + agent skills (`update-llama` and Waybar are manual pins) |
+| `update-overlays` | Update quick overlays + Headroom + agent skills (`update-llama` is a manual pin) |
 
 ---
 
@@ -709,7 +708,6 @@ Aliases: `nmap-quick`, `nmap-full`, `nmap-vuln`, `wifite-auto`, `hashcat-gpu`, e
 | arkcli-latest.nix | BytePlus Ark CLI (Go) | 1.0.37 |
 | laravel-cli-latest.nix | Laravel CLI (Rust musl) | 0.3.0 |
 | pnpm-latest.nix | pnpm | 10.34.5 |
-| waybar-latest.nix | Waybar | 0.15.0-unstable-98b2a56 |
 | yaru-theme.nix | Yaru | 25.10.3 |
 
 ---

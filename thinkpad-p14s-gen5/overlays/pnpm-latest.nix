@@ -26,8 +26,8 @@
 { lib, fetchurl, stdenv, nodejs-slim_22, makeWrapper, ... }:
 
 let
-  version = "10.34.9";
-  sha256 = "sha256-foqUYQjnuqsRnlHSfCTWF4tGVFQiZD28keNOLx7jLg8=";
+  version = "10.34.10";
+  sha256 = "sha256-4eN5IR1SxVFXEhLBTsXe9d5mNMo4M+UiCIrg75t5a8k=";
 in
 stdenv.mkDerivation {
   pname = "pnpm";

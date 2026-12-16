@@ -11,8 +11,8 @@
 { lib, fetchurl, stdenv, installShellFiles, ... }:
 
 let
-  version = "3.1.1";
-  sha256 = "sha256-rgouX/cjyPzrYJ5xIN/KpNaBvzAVrcdBQYEqIfK7lIY=";
+  version = "3.2.0";
+  sha256 = "sha256-DjCcWC0ENHCNu/9CIoSd4niUlkascbM+KzKXVyfVFgQ=";
 in
 stdenv.mkDerivation {
   pname = "runpodctl";

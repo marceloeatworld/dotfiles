@@ -15,8 +15,8 @@
 { lib, fetchurl, stdenv, installShellFiles, ... }:
 
 let
-  version = "1.0.49";
-  sha256 = "sha256-EOyhXF0aXid8BTkq7reOHErdSYZrvdWbEODxW44fStM=";
+  version = "1.0.77";
+  sha256 = "sha256-eyis6uhAhh3OAJ+R/iZaOz7GgzUhf4GKoVsfNRPoCdE=";
 in
 stdenv.mkDerivation {
   pname = "arkcli";

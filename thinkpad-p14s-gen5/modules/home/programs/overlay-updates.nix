@@ -269,6 +269,40 @@
           "sha256"
       }
 
+      # Not update-binary-overlay: headroom is a PyPI package installed into a
+      # uv venv by development.nix, so only the version string changes. The new
+      # venv is built the next time a wrapper starts the stopped proxy unit.
+      function update-headroom() {
+        local FILE
+        FILE=$(overlay-path "modules/home/programs/development.nix") || return 1
+
+        echo ""
+        echo "══════════════════════════════════════════"
+        echo "  Headroom Update Check"
+        echo "══════════════════════════════════════════"
+
+        local LATEST CURRENT
+        LATEST=$(curl -fsSL "https://pypi.org/pypi/headroom-ai/json" 2>/dev/null | jq -r '.info.version')
+        CURRENT=$(sed -n 's/.*headroom-ai\[[^]]*\]==\([^"]*\)".*/\1/p' "$FILE" | head -1)
+
+        echo "Current: $CURRENT"
+        echo "Latest:  $LATEST"
+
+        if [[ ! "$LATEST" =~ '^[0-9]+(\.[0-9]+)+$' || -z "$CURRENT" ]]; then
+          echo "⚠ Could not fetch latest version (network error?)"
+          return 0
+        fi
+
+        if [[ "$CURRENT" = "$LATEST" ]]; then
+          echo "✓ Already up to date!"
+          return 0
+        fi
+
+        sed -i "s/\(headroom-ai\[[^]]*\]==\)[^\"]*\"/\1$LATEST\"/" "$FILE"
+        echo "✓ Updated to Headroom $LATEST"
+        return 2
+      }
+
       # Update all agent skills (clone missing + pull existing)
       # Covers: Claude Code, ForgeCode, OpenCode skill caches + plugin marketplaces
       function update-skills() {
@@ -294,6 +328,7 @@
           "$HOME/.cache/ai-skills/nixos|https://github.com/marceloeatworld/nixos-ai-skill"
           "$HOME/.cache/ai-skills/godot|https://github.com/marceloeatworld/godot-ai-skill"
           "$HOME/.cache/ai-skills/nakama|https://github.com/marceloeatworld/nakama-ai-skill"
+          "$HOME/.cache/ai-skills/threejs|https://github.com/marceloeatworld/threejs-ai-skill"
           "$HOME/.cache/ai-skills/gemini|https://github.com/google-gemini/gemini-skills"
           "$HOME/.cache/ai-skills/fal-ai|https://github.com/fal-ai-community/skills"
           "$HOME/.cache/ai-skills/vercel|https://github.com/vercel-labs/agent-skills"
@@ -369,7 +404,7 @@
           "sha256"
       }
 
-      # Update quick overlays (VS Code + Brave + Claude Code + OpenCode + ForgeCode + Codex + Antigravity CLI + RunPod + arkcli + Laravel CLI + pnpm) + agent skills
+      # Update quick overlays (VS Code + Brave + Claude Code + OpenCode + ForgeCode + Codex + Antigravity CLI + RunPod + arkcli + Laravel CLI + pnpm + Headroom) + agent skills
       # Returns 0 if something was updated, 1 if nothing changed
       function update-overlays() {
         local changed=0
@@ -384,6 +419,7 @@
         update-arkcli; [[ $? -eq 2 ]] && changed=1
         update-laravel; [[ $? -eq 2 ]] && changed=1
         update-pnpm; [[ $? -eq 2 ]] && changed=1
+        update-headroom; [[ $? -eq 2 ]] && changed=1
         update-skills; [[ $? -eq 2 ]] && changed=1
         return $((1 - changed))
       }
@@ -408,8 +444,18 @@
         return $update_status
       }
 
+      # "update boot" builds the new generation for the next boot instead of
+      # switching the running system.
       function update() {
-        local flake update_status
+        local flake update_status action
+        case "$1" in
+          "" | switch) action=switch ;;
+          boot) action=boot ;;
+          *)
+            echo "Usage: update [boot]" >&2
+            return 1
+            ;;
+        esac
         flake=$(dotfiles-flake-dir) || return 1
 
         clean-dotfiles-result-links
@@ -429,7 +475,7 @@
             { update-overlays || true; } &&
             nix flake check --no-build &&
             nix build --no-link .#nixosConfigurations.pop.config.system.build.toplevel &&
-            nh os switch .
+            nh os "$action" .
         )
         update_status=$?
 

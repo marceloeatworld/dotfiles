@@ -76,8 +76,8 @@
 
 let
   # AUTO-UPDATED BY update-brave
-  version = "1.100.59";
-  sha256 = "sha256-7/KSV8VpdKeddKqMFo1QYlV9o2wMgsjCQS3nD9yxeGE=";
+  version = "1.101.63";
+  sha256 = "sha256-jbM7GhDiKXbR9f1fEN5DybnI3EWi3n/NJx4g5t5lA5Y=";
 
   deps = [
     alsa-lib

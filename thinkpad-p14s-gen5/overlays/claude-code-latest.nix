@@ -18,8 +18,8 @@
 { fetchurl, claude-code, patchelf, glibc, stdenv, ... }:
 
 let
-  version = "2.1.334";
-  sha256 = "sha256-fJ2gPpYHG2rh4jXNKE44rIhWAnCtDtw66vU+6y4SRRE=";
+  version = "2.1.348";
+  sha256 = "sha256-3ogdb2WJQLpvyrWxpmhoKLfVIHMEpMW8O4dfA3+42t8=";
 in
 stdenv.mkDerivation {
   pname = "claude-code";

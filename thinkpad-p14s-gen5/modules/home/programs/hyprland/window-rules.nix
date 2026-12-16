@@ -59,6 +59,11 @@ _:
     hl.window_rule({ match = { class = "^(gamescope)$" }, no_shortcuts_inhibit = true })
 
     --------------------------------------------------------------------------
+    -- Steam games (Proton windows report class steam_app_<appid>, steam.nix)
+    --------------------------------------------------------------------------
+    hl.window_rule({ match = { class = "^steam_app_[0-9]+$" }, content = "game" })
+
+    --------------------------------------------------------------------------
     -- GeForce NOW (dedicated Chromium app window, geforce-now.nix)
     -- Fullscreen stream grabs system keys via keyboard-lock; keep Super binds
     -- (workspace switching) working without leaving the game.
@@ -162,7 +167,7 @@ _:
       match = { class = "^(org\\.keepassxc\\.KeePassXC|keepassxc|KeePassXC|Bruno|bruno|org\\.wireshark\\.Wireshark|wireshark|Ghidra|ghidra)$" },
       tag = "+security",
     })
-    hl.window_rule({ match = { class = "^(gamescope)$" }, tag = "+gaming" })
+    hl.window_rule({ match = { class = "^(gamescope|steam|steam_app_[0-9]+)$" }, tag = "+gaming" })
 
     --------------------------------------------------------------------------
     -- Layer rules: backdrop blur for transparent Wayland layer surfaces.

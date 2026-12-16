@@ -273,18 +273,14 @@
             inherit (prev) lib fetchurl stdenv nodejs-slim_22 makeWrapper;
           };
         })
-        # Waybar - pinned to master commit with Lua-protocol dispatch fix.
-        # Required because Hyprland 0.55+ Lua mode broke the legacy IPC
-        # dispatch syntax used by waybar 0.15.0's hyprland/workspaces clicks.
-        # Built from the pinned nixpkgs-llama snapshot (like llama-cpp) so a
-        # daily nixpkgs bump no longer recompiles Waybar from source; it only
-        # rebuilds when the pin or nixpkgs-llama moves (update-llama).
-        # Update: overlays/waybar-latest.nix (rev + hash)
-        (final: prev: {
-          waybar = import ./overlays/waybar-latest.nix {
-            inherit (pkgsLlama) waybar fetchFromGitHub;
-          };
-        })
+        # Waybar comes from nixpkgs (0.16.0+, which has the Hyprland Lua IPC
+        # dispatch fix). The former overlays/waybar-latest.nix master pin carried
+        # two local patches that upstream does not have (dropped 2026-12-10):
+        #   - privacy.cpp: subscribe to GeoClue only when a "location" item is
+        #     configured (fixed a SIGSEGV in locationTimeout()).
+        #   - network.cpp: log "nl80211: get_station error" at debug, not warn
+        #     (ath11k EBUSY/EIO flooded the user journal).
+        # If either returns, restore them as a postPatch overrideAttrs overlay.
         # ROCm 10.x (TheRock) - AMD's prebuilt ROCm Core SDK with native
         # gfx1103 (Radeon 780M) support; nixpkgs rocmPackages is still 7.2.x.
         # Built from the pinned nixpkgs-llama snapshot so `nix flake update`
@@ -373,6 +369,7 @@
           ./modules/system/security-tools.nix # Security audit tools (nmap, wireshark, aircrack-ng, hashcat)
           ./modules/system/nh.nix # NH - Modern Nix Helper
           ./modules/system/performance.nix # Zram, ananicy-cpp, earlyoom, gamemode
+          ./modules/system/steam.nix # Steam + Proton, MangoHud 60 FPS cap
 
           # Home Manager
           home-manager.nixosModules.home-manager

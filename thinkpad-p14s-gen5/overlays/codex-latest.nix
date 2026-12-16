@@ -18,8 +18,8 @@
 { lib, fetchurl, stdenv, ... }:
 
 let
-  version = "0.173.0";
-  sha256 = "sha256-nqNmnIh43mV42K2GZTNi2fBrK8KFJHoVhXp/hFzhPew=";
+  version = "0.178.0";
+  sha256 = "sha256-STYm1hi6SGyTItJz9HXSirVdRTAcSCfxSLcCo5N3qE0=";
 in
 stdenv.mkDerivation {
   pname = "codex";
